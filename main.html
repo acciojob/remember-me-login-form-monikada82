@@ -1,36 +1,36 @@
-```html
-<body>
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Login Form</title>
+  </head>
 
-  <h1>Login Form</h1>
+  <body>
+    <h1>Login Form</h1>
 
-  <form id="loginForm">
-    
-    <!-- Username -->
-    <input type="text" id="username" placeholder="Username" />
-    <br><br>
+    <form id="loginForm">
+      <input
+        type="text"
+        id="username"
+        placeholder="Username"
+      /><br /><br />
 
-    <!-- Password -->
-    <input type="password" id="password" placeholder="Password" />
-    <br><br>
+      <input
+        type="password"
+        id="password"
+        placeholder="Password"
+      /><br /><br />
 
-    <!-- Checkbox -->
-    <input type="checkbox" id="checkbox" />
-    <label for="checkbox">Remember me.</label>
-    <br><br>
+      <input type="checkbox" id="checkbox" />
+      <label for="checkbox">Remember me.</label><br /><br />
 
-    <!-- Submit -->
-    <input type="submit" id="submit" value="Submit" />
+      <input type="submit" id="submit" value="Submit" />
+    </form>
 
-  </form>
+    <!-- Hidden initially -->
+    <button id="existing" style="display: none;">
+      Login as existing user
+    </button>
 
-  <br>
-
-  <!-- Existing User Button -->
-  <button id="existing" style="display: none;">
-    Login as existing user
-  </button>
-
-  <script src="./script.js"></script>
-
-</body>
-```
+    <script src="script.js"></script>
+  </body>
+</html>

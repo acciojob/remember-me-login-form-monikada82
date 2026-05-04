@@ -1,44 +1,47 @@
 //your JS code here. If required.
-```javascript
 const form = document.getElementById("loginForm");
-const username = document.getElementById("username");
-const password = document.getElementById("password");
+const usernameInput = document.getElementById("username");
+const passwordInput = document.getElementById("password");
 const checkbox = document.getElementById("checkbox");
 const existingBtn = document.getElementById("existing");
 
-// 🔹 Show button if data exists
-window.onload = function () {
-  const savedUsername = localStorage.getItem("username");
-  const savedPassword = localStorage.getItem("password");
+// 🔹 Check if user already exists in localStorage
+const savedUser = localStorage.getItem("username");
+const savedPass = localStorage.getItem("password");
 
-  if (savedUsername && savedPassword) {
-    existingBtn.style.display = "block";
-  }
-};
+if (savedUser && savedPass) {
+  existingBtn.style.display = "block";
+}
 
-// 🔹 Form submit
+// 🔹 Form Submit
 form.addEventListener("submit", function (e) {
   e.preventDefault();
 
-  const user = username.value;
-  const pass = password.value;
+  const username = usernameInput.value;
+  const password = passwordInput.value;
 
-  alert(`Logged in as ${user}`);
+  alert(`Logged in as ${username}`);
 
   if (checkbox.checked) {
-    localStorage.setItem("username", user);
-    localStorage.setItem("password", pass);
+    // Save credentials
+    localStorage.setItem("username", username);
+    localStorage.setItem("password", password);
+
     existingBtn.style.display = "block";
   } else {
+    // Remove credentials
     localStorage.removeItem("username");
     localStorage.removeItem("password");
+
     existingBtn.style.display = "none";
   }
 });
 
-// 🔹 Existing user login
+// 🔹 Login as existing user
 existingBtn.addEventListener("click", function () {
-  const savedUsername = localStorage.getItem("username");
-  alert(`Logged in as ${savedUsername}`);
+  const savedUser = localStorage.getItem("username");
+
+  if (savedUser) {
+    alert(`Logged in as ${savedUser}`);
+  }
 });
-```
